@@ -1,14 +1,17 @@
 class Solution {
     public boolean hasDuplicate(int[] nums) {
-        HashSet<Integer> set = new HashSet<>();
 
-        for(int i = 0; i < nums.length; i++) {
-            if(set.contains(nums[i])) {
+        if(nums.length == 0 || nums.length == 1) {
+            return false;
+        }
+        HashSet <Integer> visited = new HashSet<>();
+        for(int num : nums) {
+            if(visited.contains(num)) {
                 return true;
             }
 
-            else {
-                set.add(nums[i]);
+            else{
+                visited.add(num);
             }
         }
 
